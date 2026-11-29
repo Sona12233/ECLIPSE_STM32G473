@@ -22,7 +22,7 @@ typedef struct {
 PaymentPulseCounts PaymentPulse_TakeCounts(void);
 
 // Call from the main loop. Writes the new total and returns true when it changes.
-bool PaymentPulse_UpdateTotal(uint32_t *new_total);
+bool PaymentPulse_UpdateMoney(uint32_t *new_total);
 
 
 #endif /* INC_PAYMENT_PULSE_H_ */
