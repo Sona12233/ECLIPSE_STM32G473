@@ -59,6 +59,38 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define RELAY_SPI4_SCK_Pin GPIO_PIN_2
+#define RELAY_SPI4_SCK_GPIO_Port GPIOE
+#define RELAY_RST_Pin GPIO_PIN_3
+#define RELAY_RST_GPIO_Port GPIOE
+#define RELAY_NCS_Pin GPIO_PIN_4
+#define RELAY_NCS_GPIO_Port GPIOE
+#define RELAY_SPI4_MOSI_Pin GPIO_PIN_6
+#define RELAY_SPI4_MOSI_GPIO_Port GPIOE
+#define BT1_Pin GPIO_PIN_0
+#define BT1_GPIO_Port GPIOC
+#define BT2_Pin GPIO_PIN_1
+#define BT2_GPIO_Port GPIOC
+#define BT3_Pin GPIO_PIN_2
+#define BT3_GPIO_Port GPIOC
+#define BT4_Pin GPIO_PIN_3
+#define BT4_GPIO_Port GPIOC
+#define BT5_Pin GPIO_PIN_2
+#define BT5_GPIO_Port GPIOF
+#define BT6_Pin GPIO_PIN_0
+#define BT6_GPIO_Port GPIOA
+#define BT7_Pin GPIO_PIN_1
+#define BT7_GPIO_Port GPIOA
+#define BT8_Pin GPIO_PIN_2
+#define BT8_GPIO_Port GPIOA
+#define BT9_Pin GPIO_PIN_3
+#define BT9_GPIO_Port GPIOA
+#define BT10_Pin GPIO_PIN_4
+#define BT10_GPIO_Port GPIOA
+#define BT11_Pin GPIO_PIN_5
+#define BT11_GPIO_Port GPIOA
+#define BT12_Pin GPIO_PIN_6
+#define BT12_GPIO_Port GPIOA
 #define BILL_Pin GPIO_PIN_9
 #define BILL_GPIO_Port GPIOE
 #define BILL_EXTI_IRQn EXTI9_5_IRQn
