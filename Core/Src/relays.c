@@ -7,9 +7,13 @@
 
 #include "relays.h"
 #include "buttons.h"
+#include "hub75e.h"
+
+#define RELAY_COUNT 8U
 
 bool Relays_IsReady(void) {
-    return HAL_GPIO_ReadPin(RELAY_RST_GPIO_Port, RELAY_RST_Pin) == GPIO_PIN_SET;
+    return
+	HAL_GPIO_ReadPin(RELAY_RST_GPIO_Port, RELAY_RST_Pin) == GPIO_PIN_SET;
 }
 
 static void WaitSpiGuardTime(void) {
@@ -48,8 +52,8 @@ void Relays_UpdateFromButtons(SPI_HandleTypeDef* spi) {
     uint8_t requested = 0U;
 
 
-    for (unsigned i = 0; i < sizeof(relay_for_button) / sizeof(relay_for_button[0]); ++i) {
-        /* This matches only when button i is the sole button held. */
+    for (unsigned i = 0; i < RELAY_COUNT; ++i) {
+        // This matches only when button i is the only button held.
         if (held == (1U << i)) {
             requested = relay_for_button[i];
             break;
@@ -58,14 +62,19 @@ void Relays_UpdateFromButtons(SPI_HandleTypeDef* spi) {
 
     if (!Relays_IsReady()) {
         relays_initialized = false;
+        HUB75_ClearPixel(31, 63);
         return;
     }
+
+    //Test Remove later
+    if (Relays_IsReady()) HUB75_SetPixel(31, 63);
 
     if (!relays_initialized) {
         /* Start with all outputs off after startup or a transfer error. */
         if (Relays_Write(spi, 0U) == HAL_OK) {
             last_relay_mask = 0U;
             relays_initialized = true;
+            HUB75_SetPixel(31, 62);
         }
         return;
     }
@@ -73,8 +82,10 @@ void Relays_UpdateFromButtons(SPI_HandleTypeDef* spi) {
     if (requested != last_relay_mask) {
         if (Relays_Write(spi, requested) == HAL_OK) {
             last_relay_mask = requested;
-        } else {
-            relays_initialized = false;
+            HUB75_SetPixel(30, requested);
         }
+         else
+            relays_initialized = false;
+
     }
 }

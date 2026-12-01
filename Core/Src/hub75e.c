@@ -43,21 +43,21 @@ extern TIM_HandleTypeDef htim6;
 static void HUB75_StartDMA(void);
 
 // REMOVE LATER
-void HUB75_DMA_TestPattern(void)
-{
-	for (uint8_t row = 0; row < 32; row++) {
-	    for (uint8_t col = 0; col < 64; col++) {
-	        if (col > 60) framebuffer1[row][col] = 1;
-	    }
-	}
-
-	// Draw two vertical lines.1
-//	for (uint8_t row = 10; row < 20; row++)
-//	{
-//	    framebuffer1[row][20] = 1;
-//	    framebuffer1[row][42] = 1;
+//void HUB75_DMA_TestPattern(void)
+//{
+//	for (uint8_t row = 0; row < 32; row++) {
+//	    for (uint8_t col = 0; col < 64; col++) {
+//	        if (col > 60) framebuffer1[row][col] = 1;
+//	    }
 //	}
-}
+//
+//	// Draw two vertical lines.1
+////	for (uint8_t row = 10; row < 20; row++)
+////	{
+////	    framebuffer1[row][20] = 1;
+////	    framebuffer1[row][42] = 1;
+////	}
+//}
 
 void HUB75_SetBrightness(const uint8_t percent) {
     brightness_percent = (percent > 100u) ? 100u : percent;
@@ -172,12 +172,15 @@ void HUB75_SetPixel(const uint8_t x, const int16_t y) {
 	if (x >= 32 || x < 0 || y >= 64 || y < 0 ) return;
 
 	back_buffer[x][y] = 1;
+	HUB75_SwapBuffers(); //delete later
+
 }
 
 void HUB75_ClearPixel(const uint8_t x, const int16_t y) {
 	if (x >= 32 || x < 0 || y >= 64 || y < 0 ) return;
 
 	back_buffer[x][y] = 0;
+	HUB75_SwapBuffers(); //delete later
 }
 
 void HUB75_SwapBuffers(void) {
@@ -325,9 +328,7 @@ static void HUB75_StartDMA(void) {
     __HAL_TIM_ENABLE(&htim16);
 }
 
-void HUB75_Display(void)
-{
-    // An error occurred during DMA transfer.
+void HUB75_Display(void) {
     if (dma_error) Error_Handler();
 
     if (oe_on_time_us != 0u) {

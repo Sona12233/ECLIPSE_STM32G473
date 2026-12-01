@@ -27,7 +27,7 @@ void HUB75_SwapBuffers(void);
 void HUB75_DMA_Init(void);
 
 //remove later
-void HUB75_DMA_TestPattern(void);
+//void HUB75_DMA_TestPattern(void);
 
 void bouncing_ball(void);
 void rectangle(void);
