@@ -136,6 +136,7 @@ int main(void)
 	      font5x7_display_uint32(money);
 
 	  HUB75_Display();
+//	  Relays_Test(&hspi4);
 	  Relays_UpdateFromButtons(&hspi4);
 //	  HUB75_DMA_TestPattern();
 
@@ -238,7 +239,7 @@ static void MX_SPI4_Init(void)
   hspi4.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
   hspi4.Init.CRCPolynomial = 7;
   hspi4.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
-  hspi4.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
+  hspi4.Init.NSSPMode = SPI_NSS_PULSE_DISABLE;
   if (HAL_SPI_Init(&hspi4) != HAL_OK)
   {
     Error_Handler();

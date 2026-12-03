@@ -40,6 +40,21 @@ HAL_StatusTypeDef Relays_Write(SPI_HandleTypeDef* spi, uint8_t mask) {
     return status;
 }
 
+void Relays_Test(SPI_HandleTypeDef* spi) {
+    HAL_Delay(50);  /* Give the relay driver time to come out of reset. */
+
+    volatile HAL_StatusTypeDef on_status = Relays_Write(spi, 0x01U);
+    if (on_status != HAL_OK) {
+        return;  /* Inspect on_status here in the debugger. */
+    }
+
+    HAL_Delay(2000);
+
+    volatile HAL_StatusTypeDef off_status = Relays_Write(spi, 0x00U);
+    (void)off_status;
+
+}
+
 void Relays_UpdateFromButtons(SPI_HandleTypeDef* spi) {
     static const uint8_t relay_for_button[] = {
         0x01U, 0x02U, 0x04U, 0x08U,  /* BT1 through BT4 */

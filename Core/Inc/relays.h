@@ -14,5 +14,6 @@
 bool Relays_IsReady(void);
 HAL_StatusTypeDef Relays_Write(SPI_HandleTypeDef* spi, uint8_t mask);
 void Relays_UpdateFromButtons(SPI_HandleTypeDef *spi);
+void Relays_Test(SPI_HandleTypeDef* spi); //remove later
 
 #endif /* INC_RELAYS_H_ */

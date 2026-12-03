@@ -113,7 +113,9 @@ void HAL_SPI_MspInit(SPI_HandleTypeDef* hspi)
     HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
     /* USER CODE BEGIN SPI4_MspInit 1 */
-
+    GPIO_InitStruct.Pin = RELAY_SPI4_SCK_Pin;
+    GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+    HAL_GPIO_Init(RELAY_SPI4_SCK_GPIO_Port, &GPIO_InitStruct);
     /* USER CODE END SPI4_MspInit 1 */
 
   }
