@@ -119,6 +119,8 @@ int main(void)
   uint32_t money;
 
   HUB75_DMA_Init();
+  Relays_SPI_Init();
+
 //  HUB75_DMA_TestPattern();
 
   /* USER CODE END 2 */
@@ -131,16 +133,25 @@ int main(void)
 //	  HUB75_ScrollTexts(my_text, sizeof(my_text) / sizeof(my_text[0]));
 //	  HUB75_ReplaceTexts(my_text, sizeof(my_text) / sizeof(my_text[0]));
 //	  uint32_t money;
+//
+//	  uint32_t relay_diag = 10U;
+//	  if (Relays_IsReady()) {
+//	      HAL_StatusTypeDef status = Relays_Write(&hspi4, 0x02U);
+//	      relay_diag = 20U + (uint32_t)status;
+//	  }
 
-	  if (PaymentPulse_UpdateMoney(&money))
-	      font5x7_display_uint32(money);
+//	  HUB75_DMA_Init();
+//	  font5x7_display_uint32(relay_diag);
 
-	  HUB75_Display();
+//	  if (PaymentPulse_UpdateMoney(&money))
+//	      font5x7_display_uint32(money);
+//
+
 //	  Relays_Test(&hspi4);
 	  Relays_UpdateFromButtons(&hspi4);
 //	  HUB75_DMA_TestPattern();
 
-
+	  HUB75_Display();
 //	  if (timer500ms_flag) {
 //		  timer500ms_flag = 0;
 //
@@ -228,12 +239,12 @@ static void MX_SPI4_Init(void)
   /* SPI4 parameter configuration*/
   hspi4.Instance = SPI4;
   hspi4.Init.Mode = SPI_MODE_MASTER;
-  hspi4.Init.Direction = SPI_DIRECTION_1LINE;
+  hspi4.Init.Direction = SPI_DIRECTION_2LINES;
   hspi4.Init.DataSize = SPI_DATASIZE_8BIT;
   hspi4.Init.CLKPolarity = SPI_POLARITY_LOW;
   hspi4.Init.CLKPhase = SPI_PHASE_1EDGE;
   hspi4.Init.NSS = SPI_NSS_SOFT;
-  hspi4.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_64;
+  hspi4.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_256;
   hspi4.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi4.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi4.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
@@ -245,7 +256,7 @@ static void MX_SPI4_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN SPI4_Init 2 */
-
+  __HAL_SPI_ENABLE(&hspi4);
   /* USER CODE END SPI4_Init 2 */
 
 }
@@ -436,6 +447,9 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOE, RELAY_RST_Pin|OE_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(RELAY_NCS_GPIO_Port, RELAY_NCS_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
@@ -446,21 +460,12 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOB, E_Pin|B_Pin|A_Pin|D_Pin
                           |C_Pin|LAT_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(OE_GPIO_Port, OE_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pin : RELAY_RST_Pin */
-  GPIO_InitStruct.Pin = RELAY_RST_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(RELAY_RST_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : RELAY_NCS_Pin */
-  GPIO_InitStruct.Pin = RELAY_NCS_Pin;
+  /*Configure GPIO pins : RELAY_RST_Pin RELAY_NCS_Pin OE_Pin */
+  GPIO_InitStruct.Pin = RELAY_RST_Pin|RELAY_NCS_Pin|OE_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(RELAY_NCS_GPIO_Port, &GPIO_InitStruct);
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+  HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
   /*Configure GPIO pins : BT1_Pin BT2_Pin BT3_Pin BT4_Pin */
   GPIO_InitStruct.Pin = BT1_Pin|BT2_Pin|BT3_Pin|BT4_Pin;
@@ -505,13 +510,6 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : OE_Pin */
-  GPIO_InitStruct.Pin = OE_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-  HAL_GPIO_Init(OE_GPIO_Port, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
   HAL_NVIC_SetPriority(EXTI9_5_IRQn, 0, 0);

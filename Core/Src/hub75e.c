@@ -168,7 +168,20 @@ void HUB75_ClearScreen(void) {
 	}
 }
 
-void HUB75_SetPixel(const uint8_t x, const int16_t y) {
+inline void HUB75_SetTest(const uint8_t x, const int16_t y) {
+	if (x >= 32 || x < 0 || y >= 64 || y < 0 ) return;
+
+	front_buffer[x][y] = 1;
+
+}
+
+inline void HUB75_ClearTest(const uint8_t x, const int16_t y) {
+	if (x >= 32 || x < 0 || y >= 64 || y < 0 ) return;
+
+	front_buffer[x][y] = 0;
+}
+
+inline void HUB75_SetPixel(const uint8_t x, const int16_t y) {
 	if (x >= 32 || x < 0 || y >= 64 || y < 0 ) return;
 
 	back_buffer[x][y] = 1;
@@ -176,7 +189,7 @@ void HUB75_SetPixel(const uint8_t x, const int16_t y) {
 
 }
 
-void HUB75_ClearPixel(const uint8_t x, const int16_t y) {
+inline void HUB75_ClearPixel(const uint8_t x, const int16_t y) {
 	if (x >= 32 || x < 0 || y >= 64 || y < 0 ) return;
 
 	back_buffer[x][y] = 0;

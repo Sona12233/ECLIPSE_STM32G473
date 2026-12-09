@@ -55,7 +55,7 @@ uint16_t Buttons_Update(uint32_t now_ms) {
 
         if (button->stable_pressed) {
             held |= (uint16_t)(1U << i);
-            HUB75_SetPixel(0, i); // TEST, REMOVE LATER
+//            HUB75_SetTest(0, i); // TEST, REMOVE LATER
         }
 
     }
