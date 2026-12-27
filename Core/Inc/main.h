@@ -91,6 +91,12 @@ void Error_Handler(void);
 #define BT11_GPIO_Port GPIOA
 #define BT12_Pin GPIO_PIN_6
 #define BT12_GPIO_Port GPIOA
+#define B_MINUS_Pin GPIO_PIN_7
+#define B_MINUS_GPIO_Port GPIOA
+#define OK_Pin GPIO_PIN_4
+#define OK_GPIO_Port GPIOC
+#define B_PLUS_Pin GPIO_PIN_5
+#define B_PLUS_GPIO_Port GPIOC
 #define BILL_Pin GPIO_PIN_9
 #define BILL_GPIO_Port GPIOE
 #define BILL_EXTI_IRQn EXTI9_5_IRQn

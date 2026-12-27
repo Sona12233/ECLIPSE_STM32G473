@@ -23,23 +23,16 @@ static void WaitSpiGuardTime(void) {
 }
 
 HAL_StatusTypeDef Relays_Write(SPI_HandleTypeDef* spi, uint8_t mask) {
-//    if (!Relays_SPI_Init()) {
-//    	HUB75_ClearTest(31, 63);
-//        return HAL_BUSY;
-//    }
-
-//    HUB75_SetTest(31, 63); //REMOVE LATER
 
     HAL_GPIO_WritePin(RELAY_NCS_GPIO_Port, RELAY_NCS_Pin, GPIO_PIN_RESET);
     WaitSpiGuardTime();
 
-    const HAL_StatusTypeDef status = HAL_SPI_Transmit(spi, &mask, 1U, 100U);
+    const HAL_StatusTypeDef status = HAL_SPI_Transmit(spi, &mask, 1U, 2U);
 
     WaitSpiGuardTime();
     HAL_GPIO_WritePin(RELAY_NCS_GPIO_Port, RELAY_NCS_Pin, GPIO_PIN_SET);
     WaitSpiGuardTime();
 
-//    HUB75_SetTest(30, mask);
     return status;
 }
 

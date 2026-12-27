@@ -27,6 +27,8 @@
 #include "hub75e.h"
 #include "payment_pulse.h"
 #include "relays.h"
+#include "buttons.h" // REMOVE LATER
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -147,9 +149,17 @@ int main(void)
 //	      font5x7_display_uint32(money);
 //
 
-//	  Relays_Test(&hspi4);
 	  Relays_UpdateFromButtons(&hspi4);
-//	  HUB75_DMA_TestPattern();
+
+	  if (Buttons_is_PLUS_pressed(HAL_GetTick()))
+		  font5x7_DrawStringCentered("PLUS");
+
+	  if (Buttons_is_OK_pressed(HAL_GetTick()))
+		  font5x7_DrawStringCentered("OK");
+
+	  if (Buttons_is_MINUS_pressed(HAL_GetTick()))
+		  font5x7_DrawStringCentered("MINUS");
+
 
 	  HUB75_Display();
 //	  if (timer500ms_flag) {
@@ -467,8 +477,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : BT1_Pin BT2_Pin BT3_Pin BT4_Pin */
-  GPIO_InitStruct.Pin = BT1_Pin|BT2_Pin|BT3_Pin|BT4_Pin;
+  /*Configure GPIO pins : BT1_Pin BT2_Pin BT3_Pin BT4_Pin
+                           OK_Pin B_PLUS_Pin */
+  GPIO_InitStruct.Pin = BT1_Pin|BT2_Pin|BT3_Pin|BT4_Pin
+                          |OK_Pin|B_PLUS_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
@@ -480,9 +492,9 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(BT5_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : BT6_Pin BT7_Pin BT8_Pin BT9_Pin
-                           BT10_Pin BT11_Pin BT12_Pin */
+                           BT10_Pin BT11_Pin BT12_Pin B_MINUS_Pin */
   GPIO_InitStruct.Pin = BT6_Pin|BT7_Pin|BT8_Pin|BT9_Pin
-                          |BT10_Pin|BT11_Pin|BT12_Pin;
+                          |BT10_Pin|BT11_Pin|BT12_Pin|B_MINUS_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);

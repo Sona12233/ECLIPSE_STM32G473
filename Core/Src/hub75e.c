@@ -42,23 +42,6 @@ extern TIM_HandleTypeDef htim6;
 
 static void HUB75_StartDMA(void);
 
-// REMOVE LATER
-//void HUB75_DMA_TestPattern(void)
-//{
-//	for (uint8_t row = 0; row < 32; row++) {
-//	    for (uint8_t col = 0; col < 64; col++) {
-//	        if (col > 60) framebuffer1[row][col] = 1;
-//	    }
-//	}
-//
-//	// Draw two vertical lines.1
-////	for (uint8_t row = 10; row < 20; row++)
-////	{
-////	    framebuffer1[row][20] = 1;
-////	    framebuffer1[row][42] = 1;
-////	}
-//}
-
 void HUB75_SetBrightness(const uint8_t percent) {
     brightness_percent = (percent > 100u) ? 100u : percent;
 }
@@ -185,15 +168,12 @@ inline void HUB75_SetPixel(const uint8_t x, const int16_t y) {
 	if (x >= 32 || x < 0 || y >= 64 || y < 0 ) return;
 
 	back_buffer[x][y] = 1;
-	HUB75_SwapBuffers(); //delete later
-
 }
 
 inline void HUB75_ClearPixel(const uint8_t x, const int16_t y) {
 	if (x >= 32 || x < 0 || y >= 64 || y < 0 ) return;
 
 	back_buffer[x][y] = 0;
-	HUB75_SwapBuffers(); //delete later
 }
 
 void HUB75_SwapBuffers(void) {
@@ -355,7 +335,6 @@ void HUB75_Display(void) {
     }
 
     // DMA is still transferring pixels.
-    // Return immediately; don't block the main loop.
     if (!dma_done) return;
 
     // DMA finished transferring the current row.
@@ -369,9 +348,6 @@ void HUB75_Display(void) {
 
     // Transfer shifted pixel data to the panel's output latch.
     LAT_Pulse();
-
-//    // Enable display output.
-//    HAL_GPIO_WritePin(OE_GPIO_Port, OE_Pin, GPIO_PIN_RESET);
 
     // Move to the next row.
     if (dma_row == 15) {
@@ -392,9 +368,6 @@ void HUB75_Display(void) {
     HUB75_PrepareDMARow(dma_row);
     HUB75_ShowLatchedRow();
     HUB75_StartDMA();
-
-//    // Enable display output.
-//    HAL_GPIO_WritePin(OE_GPIO_Port, OE_Pin, GPIO_PIN_RESET);
 }
 
 //void HUB75_Display(void) {

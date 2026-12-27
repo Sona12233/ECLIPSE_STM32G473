@@ -11,6 +11,8 @@
 
 #define FONT_HEIGHT 7
 #define FONT_WIDTH  5
+#define FONT_SPACE  1
+
 
 static uint8_t keep_line(const char* text, uint8_t index,
 		const uint8_t LAST_WORD,
@@ -462,6 +464,7 @@ void font5x7_DrawStringAt(const char* text, int16_t start_col) {
 /* This function takes text argument only text with size of 21 characters
  * between 2 word must be only 1 space*/
 void font5x7_DrawStringCentered(const char* text) {
+	HUB75_ClearScreen();
 	uint8_t size = 0;
 	uint8_t x = 0;
 	while (text[x] != '\0') {
